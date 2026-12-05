@@ -11,4 +11,4 @@ uvicorn main:app --reload
 
 ## Endpoint
 POST /parse
-(Ένα παράδειγμα εισόδου και εξόδου)
+( know Python. I also use SQL, and C.")
