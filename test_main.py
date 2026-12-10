@@ -38,3 +38,11 @@ def test_match_no_skills_in_job():
     assert data["common_skills"] == []
     assert data["missing_skills"] == []
     assert data["match_percentage"] == 0
+
+def test_parse_tricky_skills_and_duplicates():
+    response = client.post(
+        "/parse",
+        json={"text": "Works with Node.js, C++, and Python. Also knows Python!"},
+    )
+    assert response.status_code == 200
+    assert response.json()["skills"] == ["c++", "node.js", "python"]
