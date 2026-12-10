@@ -60,3 +60,10 @@ The percentage is the share of the job's skills that the CV covers.
 - The skill list is fixed, so synonyms and unknown skills are not detected.
 - If the job posting contains no known skill, the percentage is 0.
 - Next: automated tests with pytest and a smarter way to extract skills.
+
+## Tests
+
+```bash
+pip install pytest httpx
+pytest
+```
