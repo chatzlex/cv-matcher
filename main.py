@@ -52,3 +52,7 @@ def match_cv(payload: MatchInput):
         "missing_skills": sorted(missing),
         "match_percentage": percentage,
     }
+# Test build cache behavior in Docker
+@app.post("/match")
+def match_cv(payload: MatchInput):
+    ...
