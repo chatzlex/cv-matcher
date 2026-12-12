@@ -68,3 +68,10 @@ The percentage is the share of the job's skills that the CV covers.
 pip install pytest httpx
 pytest
 ```
+
+## Run with Docker
+
+```bash
+docker build -t cv-matcher .
+docker run -p 8000:8000 cv-matcher
+```
