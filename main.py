@@ -16,16 +16,19 @@ class MatchInput(BaseModel):
     job_text: str
 
 
-def extract_skills(text):
+def get_tokens(text):
     tokens = re.findall(r"[a-zA-Z0-9+#.-]+", text.lower())
-    clean_tokens = [t.rstrip(".") for t in tokens if t.rstrip(".")]
+    return [t.strip(".") for t in tokens if t.strip(".")]
+
+
+def extract_skills(text):
+    clean_tokens = get_tokens(text)
     return {t for t in clean_tokens if t in SKILLS}
 
 
 @app.post("/parse")
 def parse_cv(payload: CVInput):
-    tokens = re.findall(r"[a-zA-Z0-9+#.-]+", payload.text.lower())
-    clean_tokens = [t.rstrip(".") for t in tokens if t.rstrip(".")]
+    clean_tokens = get_tokens(payload.text)
     found_skills = extract_skills(payload.text)
 
     return {
@@ -52,7 +55,3 @@ def match_cv(payload: MatchInput):
         "missing_skills": sorted(missing),
         "match_percentage": percentage,
     }
-# Test build cache behavior in Docker
-@app.post("/match")
-def match_cv(payload: MatchInput):
-    ...

@@ -39,6 +39,7 @@ def test_match_no_skills_in_job():
     assert data["missing_skills"] == []
     assert data["match_percentage"] == 0
 
+
 def test_parse_tricky_skills_and_duplicates():
     response = client.post(
         "/parse",
@@ -46,3 +47,9 @@ def test_parse_tricky_skills_and_duplicates():
     )
     assert response.status_code == 200
     assert response.json()["skills"] == ["c++", "node.js", "python"]
+
+
+def test_parse_leading_dot():
+    response = client.post("/parse", json={"text": "I use .python and SQL."})
+    assert response.status_code == 200
+    assert response.json()["skills"] == ["python", "sql"]
